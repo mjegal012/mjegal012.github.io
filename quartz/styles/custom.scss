@@ -68,7 +68,7 @@ article {
   }
 }
 
-// 홈의 최근 글 목록을 카드로
+// 홈의 최근 글 목록
 .bases-inline {
   .bases-view-meta,
   .list-bullet,
@@ -79,7 +79,6 @@ article {
   .bases-list-group-list {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
     margin: 0;
     padding: 0;
   }
@@ -87,30 +86,29 @@ article {
   .bases-list-item {
     position: relative;
     margin: 0;
-    padding: 1.1rem 1.3rem;
-    border: 1px solid var(--lightgray);
-    border-radius: 12px;
-    transition: border-color 0.15s;
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--lightgray);
 
     &:hover {
-      border-color: var(--secondary);
+      background: var(--highlight);
     }
   }
 
   .bases-list-item-properties {
     display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
   }
 
   .bases-list-property a {
     background: none;
     padding: 0;
     color: var(--dark);
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 500;
 
-    // 카드 전체를 클릭 가능하게
+    // 줄 전체를 클릭 가능하게
     &::after {
       content: "";
       position: absolute;
@@ -194,13 +192,6 @@ article h3 {
   letter-spacing: -0.02em;
 }
 
-// 카드에 부드러운 그림자
-.bases-inline .bases-list-item {
-  border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(30, 20, 60, 0.04);
-  transition: border-color 0.2s;
-}
-
 // 사이드바
 .search > .search-button {
   border-radius: 999px;
@@ -222,4 +213,19 @@ article h3 {
 
 article pre {
   box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.12);
+}
+
+// 왼쪽 패널
+.page > #quartz-body .sidebar.left {
+  background: #f7f7f5;
+}
+
+:root[saved-theme="dark"] .page > #quartz-body .sidebar.left {
+  background: #262626;
+}
+
+@media all and ($desktop) {
+  .page > #quartz-body .sidebar.left {
+    padding-top: 1.5rem;
+  }
 }
