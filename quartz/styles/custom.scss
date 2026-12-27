@@ -3,7 +3,7 @@
 // put your custom CSS here!
 
 html {
-  font-size: 14.5px;
+  font-size: 16px;
 }
 
 
@@ -15,3 +15,211 @@ html {
   src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.min.woff2') format('woff2-variations');
 }
 
+// 본문 가독성
+article {
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 1.1rem 0;
+  }
+
+  h2 {
+    margin-top: 3rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 5px;
+    background: var(--highlight);
+    color: var(--secondary);
+    font-size: 0.9em;
+  }
+
+  // 코드 블록
+  pre {
+    background: var(--lightgray);
+    border: none;
+    border-radius: 10px;
+    line-height: 1.65;
+  }
+
+  // 표
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      background: var(--lightgray);
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    th,
+    td {
+      padding: 0.6rem 0.9rem;
+    }
+
+    tbody tr:hover {
+      background: var(--highlight);
+    }
+  }
+}
+
+// 홈의 최근 글 목록을 카드로
+.bases-inline {
+  .bases-view-meta,
+  .list-bullet,
+  .bases-list-separator {
+    display: none;
+  }
+
+  .bases-list-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bases-list-item {
+    position: relative;
+    margin: 0;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+  }
+
+  .bases-list-item-properties {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .bases-list-property a {
+    background: none;
+    padding: 0;
+    color: var(--dark);
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    // 카드 전체를 클릭 가능하게
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .bases-text {
+    color: var(--darkgray);
+    font-size: 0.85rem;
+  }
+}
+
+// 홈에서는 작성일/읽는 시간 숨김
+body[data-slug="index"] .content-meta {
+  display: none;
+}
+
+// 제목 아래 알약 모양 태그
+.article-title {
+  margin-bottom: 0.6rem;
+}
+
+.tags {
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--lightgray);
+
+  a.internal.tag-link {
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--highlight);
+    font-size: 0.85rem;
+  }
+}
+
+// 넓은 화면에서 본문 폭 넓히기
+@media all and ($desktop) {
+  .page {
+    max-width: none;
+
+    > #quartz-body {
+      grid-template-columns: 250px minmax(0, 1fr) 250px;
+
+      .sidebar {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .center,
+      footer {
+        box-sizing: border-box;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+  }
+}
+
+// 표가 본문 폭을 넘어 가로 스크롤이 생기지 않게
+article .table-container > table {
+  margin: 1rem 0;
+  padding: 0;
+}
+
+// footer를 뺀 뒤 남는 구분선 숨김
+.center > hr {
+  display: none;
+}
+
+// 마감 다듬기
+.article-title {
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+article h2,
+article h3 {
+  letter-spacing: -0.02em;
+}
+
+// 카드에 부드러운 그림자
+.bases-inline .bases-list-item {
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(30, 20, 60, 0.04);
+  transition: border-color 0.2s;
+}
+
+// 사이드바
+.search > .search-button {
+  border-radius: 999px;
+}
+
+.graph > .graph-outer {
+  border-radius: 16px;
+}
+
+.explorer-content a {
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+
+  &:hover,
+  &.active {
+    background: var(--highlight);
+  }
+}
+
+article pre {
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.12);
+}

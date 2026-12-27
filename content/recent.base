@@ -1,16 +1,14 @@
-﻿filters:
+filters:
   and:
-    - file.folder == "posts"
+    - file.inFolder("posts")
     - file.name != "index"
 views:
   - type: list
     name: 최근 글
     order:
       - file.name
-      - note.date
+      - date
     sort:
-      - property: note.date
+      - property: date
         direction: DESC
     limit: 10
-
-
